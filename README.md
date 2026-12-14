@@ -15,6 +15,7 @@ fixtures/index.ts            Fixtures (page objects, données, axe-core) + Given
 playwright.config.ts         Config : BASE_URL ou APP_DIR choisit la cible ; reporters list, html, allure
 allurerc.mjs                 Config du rapport Allure 3
 .github/workflows/tests.yml  Lint, TypeScript, scénarios, rapport Allure publié sur GitHub Pages
+.github/workflows/tester-app.yml  Workflow réutilisable, appelé par le pipeline de mes-taches-app
 ```
 
 `.features-gen/` (généré par `bddgen`), `allure-results/` et `allure-report/` ne sont pas versionnés.
@@ -53,7 +54,7 @@ Tags : `@smoke`, `@regression`, `@a11y`, `@US-01`, `@US-02`, `@US-03`.
 ## Pipelines
 
 - **Ici (`tests.yml`)** : à chaque push ou pull request, et chaque nuit, contre la dernière version de l'app. Le rapport Allure est en artefact (`rapports`) et, sur `main`, publié sur le GitHub Pages de ce dépôt.
-- **Dans mes-taches-app** : avant chaque déploiement (sur la nouvelle version) et après (sur le site publié), avec le rapport Allure en artefact.
+- **Depuis mes-taches-app (`tester-app.yml`)** : son pipeline appelle ce workflow avant chaque déploiement (sur la nouvelle version) et après (sur le site publié, `base_url`), avec le rapport Allure en artefact. Ne pas renommer ce fichier sans modifier `ci-cd.yml` dans mes-taches-app.
 - **À la main** : onglet Actions › Tests › Run workflow (`base_url` vide = app locale, ou une URL).
 
 Le dépôt de l'app par défaut est `<même propriétaire>/mes-taches-app` (sinon, variable de dépôt `APP_REPO`).
