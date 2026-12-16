@@ -5,7 +5,7 @@ Tests E2E de l'application **mes-taches-app**, écrits en **Gherkin (Cucumber)**
 ## Contenu
 
 ```
-automation-tests-ui-playwright/   Tests UI : Cucumber + Playwright, rapport Allure
+tests-ui-playwright/   Tests UI : Cucumber + Playwright, rapport Allure
   features/                    Scénarios Gherkin (# language: fr)
     connexion.feature          US-01 Compte QA et connexion (17 scénarios)
     taches.feature             US-02 Tâches sur le tableau (15 scénarios)
@@ -23,10 +23,10 @@ automation-tests-ui-playwright/   Tests UI : Cucumber + Playwright, rapport Allu
 
 ## Lancer en local
 
-Les deux dépôts côte à côte (`mes-taches-app/` et `mes-taches-tests/`), puis :
+Les deux dépôts côte à côte (`mes-taches-app/` et `automation-tests-mes-taches/`), puis :
 
 ```bash
-cd mes-taches-tests/automation-tests-ui-playwright
+cd automation-tests-mes-taches/tests-ui-playwright
 npm ci
 npx playwright install chromium
 npm run lint && npm run typecheck
