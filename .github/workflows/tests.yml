@@ -52,30 +52,30 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: tests/package-lock.json
+          cache-dependency-path: tests/automation-tests-ui-playwright/package-lock.json
 
       - name: Installer les dépendances
-        working-directory: tests
+        working-directory: tests/automation-tests-ui-playwright
         run: npm ci
 
       - name: Installer Chromium
-        working-directory: tests
+        working-directory: tests/automation-tests-ui-playwright
         run: npx playwright install --with-deps chromium
 
       - name: Lint
-        working-directory: tests
+        working-directory: tests/automation-tests-ui-playwright
         run: npm run lint
 
       - name: TypeScript
-        working-directory: tests
+        working-directory: tests/automation-tests-ui-playwright
         run: npm run typecheck
 
       - name: Générer les tests depuis les features (bddgen)
-        working-directory: tests
+        working-directory: tests/automation-tests-ui-playwright
         run: npx bddgen
 
       - name: Scénarios Cucumber (tous)
-        working-directory: tests
+        working-directory: tests/automation-tests-ui-playwright
         run: |
           if [ -n "$BASE_URL" ]; then echo "Cible : $BASE_URL"; else echo "Cible : app servie en local"; fi
           npx playwright test
@@ -86,7 +86,7 @@ jobs:
 
       - name: Générer le rapport Allure
         if: ${{ !cancelled() }}
-        working-directory: tests
+        working-directory: tests/automation-tests-ui-playwright
         run: npx allure generate allure-results --clean
 
       - name: Rapports Allure et Playwright (artefact)
@@ -95,16 +95,16 @@ jobs:
         with:
           name: rapports
           path: |
-            tests/allure-report/
-            tests/playwright-report/
-            tests/results/
+            tests/automation-tests-ui-playwright/allure-report/
+            tests/automation-tests-ui-playwright/playwright-report/
+            tests/automation-tests-ui-playwright/results/
           retention-days: 14
 
       - name: Préparer la publication du rapport Allure
         if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
         uses: actions/upload-pages-artifact@v3
         with:
-          path: tests/allure-report
+          path: tests/automation-tests-ui-playwright/allure-report
 
   publier-allure:
     name: Publier le rapport Allure (GitHub Pages)

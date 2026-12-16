@@ -5,15 +5,16 @@ Tests E2E de l'application **mes-taches-app**, écrits en **Gherkin (Cucumber)**
 ## Contenu
 
 ```
-features/                    Scénarios Gherkin (# language: fr)
-  connexion.feature          US-01 Compte QA et connexion (17 scénarios)
-  taches.feature             US-02 Tâches sur le tableau (15 scénarios)
-  commentaires.feature       US-03 Commentaires (5 scénarios)
-steps/tableau.steps.ts       Définitions des étapes (Étant donné / Quand / Alors)
-pages/                       Page objects : ConnexionPage, TableauPage
-fixtures/index.ts            Fixtures (page objects, données, axe-core) + Given/When/Then
-playwright.config.ts         Config : BASE_URL ou APP_DIR choisit la cible ; reporters list, html, allure
-allurerc.mjs                 Config du rapport Allure 3
+automation-tests-ui-playwright/   Tests UI : Cucumber + Playwright, rapport Allure
+  features/                    Scénarios Gherkin (# language: fr)
+    connexion.feature          US-01 Compte QA et connexion (17 scénarios)
+    taches.feature             US-02 Tâches sur le tableau (15 scénarios)
+    commentaires.feature       US-03 Commentaires (5 scénarios)
+  steps/tableau.steps.ts       Définitions des étapes (Étant donné / Quand / Alors)
+  pages/                       Page objects : ConnexionPage, TableauPage
+  fixtures/index.ts            Fixtures (page objects, données, axe-core) + Given/When/Then
+  playwright.config.ts         Config : BASE_URL ou APP_DIR choisit la cible ; reporters list, html, allure
+  allurerc.mjs                 Config du rapport Allure 3
 .github/workflows/tests.yml  Lint, TypeScript, scénarios, rapport Allure publié sur GitHub Pages
 .github/workflows/tester-app.yml  Workflow réutilisable, appelé par le pipeline de mes-taches-app
 ```
@@ -25,7 +26,7 @@ allurerc.mjs                 Config du rapport Allure 3
 Les deux dépôts côte à côte (`mes-taches-app/` et `mes-taches-tests/`), puis :
 
 ```bash
-cd mes-taches-tests
+cd mes-taches-tests/automation-tests-ui-playwright
 npm ci
 npx playwright install chromium
 npm run lint && npm run typecheck
@@ -37,7 +38,7 @@ npm run allure:open          # ouvre le rapport
 
 | Variable | Effet |
 |---|---|
-| aucune | Playwright démarre l'app depuis `../mes-taches-app` |
+| aucune | Playwright démarre l'app depuis `../../mes-taches-app` |
 | `APP_DIR=<chemin>` | Playwright démarre l'app depuis ce dossier |
 | `BASE_URL=<url>` | Les scénarios visent cette URL (ex. le site déployé) |
 

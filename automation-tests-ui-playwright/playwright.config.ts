@@ -5,11 +5,11 @@ import { defineBddConfig } from 'playwright-bdd';
 // Scénarios Gherkin (features/*.feature) + steps (steps/*.ts), exécutés par Playwright via playwright-bdd.
 // La cible se choisit par variables d'environnement :
 // - BASE_URL défini (ex. le site déployé) : les tests visent cette URL ;
-// - sinon Playwright démarre l'app depuis APP_DIR (par défaut le dépôt voisin ../mes-taches-app).
+// - sinon Playwright démarre l'app depuis APP_DIR (par défaut le dépôt voisin ../../mes-taches-app).
 const PORT = 4173;
 // '||' et non '??' : en CI, BASE_URL peut exister mais être vide.
 const baseURL = process.env.BASE_URL || `http://127.0.0.1:${PORT}/`;
-const appDir = path.resolve(process.env.APP_DIR || path.join(__dirname, '..', 'mes-taches-app'));
+const appDir = path.resolve(process.env.APP_DIR || path.join(__dirname, '..', '..', 'mes-taches-app'));
 const environnement = process.env.TEST_ENV ?? 'local';
 
 const testDir = defineBddConfig({
